@@ -581,19 +581,19 @@
     <div class="kpi-grid">
       <div class="kpi-card destaque">
         <span>Total a Receber (R$)</span>
-        <strong id="kpiReceber">R$ 7.520,00</strong>
+        <strong id="kpiReceber">R$ 0,00</strong>
       </div>
       <div class="kpi-card">
         <span>Total Atendimento Particular (R$)</span>
-        <strong id="kpiParticular">R$ 9.360,00</strong>
+        <strong id="kpiParticular">R$ 0,00</strong>
       </div>
       <div class="kpi-card">
         <span>Total Repasse (R$)</span>
-        <strong id="kpiRepasse">R$ 2.340,00</strong>
+        <strong id="kpiRepasse">R$ 0,00</strong>
       </div>
       <div class="kpi-card">
         <span>Valor Karine 50% (R$)</span>
-        <strong id="kpiKarine">R$ 1.000,00</strong>
+        <strong id="kpiKarine">R$ 0,00</strong>
       </div>
     </div>
 
@@ -603,7 +603,7 @@
       <div class="filtros-grid">
         <div class="field">
           <label for="filtroBusca">Buscar por Paciente / Descrição / Data</label>
-          <input type="search" id="filtroBusca" placeholder="Ex.: Genilaine, Corporal, 01/nov..." autocomplete="off" />
+          <input type="search" id="filtroBusca" placeholder="Ex.: Paciente, Corporal, 01/nov..." autocomplete="off" />
         </div>
         <div class="field">
           <label for="filtroTipo">Tipo</label>
@@ -722,7 +722,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'clinica_redutase_karine_v5';
+      const STORAGE_KEY = 'clinica_redutase_karine_v6';
       const body = document.body;
       const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -783,23 +783,11 @@
       }
 
       const padrao = {
-        linhas: [
-          {
-            id: '1',
-            data: '01/nov',
-            sessoes: 4,
-            paciente: 'Genilaine Uruguay',
-            tipo: 'Pacote',
-            descricao: 'Corporal',
-            valorSessao: 500,
-            totalRecebido: ''
-          },
-          linhaVazia()
-        ],
+        linhas: [linhaVazia()],
         resumo: {
-          desconto: 500,
-          atendPart: 52,
-          cadaSessao: 180,
+          desconto: '',
+          atendPart: '',
+          cadaSessao: '',
           repassePct: 25
         }
       };
