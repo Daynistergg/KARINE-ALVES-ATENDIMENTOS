@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Karine Alves — Clínica Redutase</title>
+  <meta name="description" content="Controle financeiro — Dra. Karine Alves / Clínica Redutase." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primaria: #e11d48;
+      --primaria-hover: #be123c;
+      --primaria-suave: #fff1f2;
+      --primaria-borda: #fecdd3;
+      --fundo: #f8fafc;
+      --card: #ffffff;
+      --texto: #0f172a;
+      --subtexto: #64748b;
+      --borda: #e2e8f0;
+      --input-bg: #ffffff;
+      --input-borda: #cbd5e1;
+      --pill-bg: #fff1f2;
+      --pill-texto: #9f1239;
+      --sombra: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    body[data-accent="teal"] {
+      --primaria: #0d9488;
+      --primaria-hover: #0f766e;
+      --primaria-suave: #f0fdfa;
+      --primaria-borda: #99f6e4;
+      --pill-bg: #eff6ff;
+      --pill-texto: #1e40af;
+    }
+
+    body[data-accent="azul"] {
+      --primaria: #2563eb;
+      --primaria-hover: #1d4ed8;
+      --primaria-suave: #eff6ff;
+      --primaria-borda: #bfdbfe;
+      --pill-bg: #eff6ff;
+      --pill-texto: #1e40af;
+    }
+
+    body[data-accent="esmeralda"] {
+      --primaria: #059669;
+      --primaria-hover: #047857;
+      --primaria-suave: #ecfdf5;
+      --primaria-borda: #a7f3d0;
+      --pill-bg: #ecfdf5;
+      --pill-texto: #065f46;
+    }
+
+    body[data-accent="indigo"] {
+      --primaria: #4f46e5;
+      --primaria-hover: #4338ca;
+      --primaria-suave: #eef2ff;
+      --primaria-borda: #c7d2fe;
+      --pill-bg: #eef2ff;
+      --pill-texto: #3730a3;
+    }
+
+    body.dark {
+      --fundo: #0b1120;
+      --card: #111827;
+      --texto: #f1f5f9;
+      --subtexto: #94a3b8;
+      --borda: #1e293b;
+      --input-bg: #0f172a;
+      --input-borda: #334155;
+      --primaria-suave: rgba(244, 63, 94, 0.14);
+      --primaria-borda: rgba(244, 63, 94, 0.35);
+      --pill-bg: rgba(244, 63, 94, 0.14);
+      --pill-texto: #fda4af;
+      --sombra: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      margin: 0;
+      padding: 24px 16px 56px;
+      line-height: 1.45;
+      transition: background 0.2s, color 0.2s;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primaria);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+    }
+
+    /* Cabeçalho */
+    header {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primaria-suave);
+      border: 1px solid var(--primaria-borda);
+      color: var(--primaria);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .badge-ano {
+      display: inline-block;
+      background: var(--primaria-suave);
+      color: var(--primaria);
+      border: 1px solid var(--primaria-borda);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--subtexto);
+      font-weight: 600;
+    }
+
+    .controles-topo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .paleta-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--fundo);
+      border: 1px solid var(--borda);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .paleta-dots span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--subtexto);
+      margin-right: 2px;
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s;
+    }
+
+    .dot:hover { transform: scale(1.15); }
+    .dot.active { border-color: var(--texto); transform: scale(1.15); }
+
+    .acoes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.btn {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--borda);
+      color: var(--texto);
+    }
+    .btn-ghost:hover { background: var(--fundo); }
+
+    .btn-primario {
+      background: var(--primaria);
+      color: #ffffff;
+    }
+    .btn-primario:hover {
+      background: var(--primaria-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Cards KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--sombra);
+    }
+
+    .kpi-card span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--subtexto);
+      margin-bottom: 5px;
+    }
+
+    .kpi-card strong {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-card.destaque {
+      background: linear-gradient(135deg, var(--primaria), var(--primaria-hover));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .kpi-card.destaque span {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Cards Principais */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--sombra);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--texto);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-consulta {
+      display: inline-block;
+      background: var(--primaria-suave);
+      color: var(--primaria);
+      border: 1px solid var(--primaria-borda);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Filtros */
+    .filtros-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 780px) {
+      .filtros-grid { grid-template-columns: 1fr; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--subtexto);
+      margin-bottom: 5px;
+    }
+
+    input[type="search"],
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--input-borda);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      background: var(--input-bg);
+      color: var(--texto);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primaria);
+      box-shadow: 0 0 0 3px var(--primaria-suave);
+    }
+
+    /* Tabela */
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+    }
+
+    table.planilha {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 1220px;
+    }
+
+    table.planilha th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--subtexto);
+      background: var(--fundo);
+      padding: 11px 8px;
+      border-bottom: 2px solid var(--borda);
+      white-space: nowrap;
+    }
+
+    table.planilha th.num, table.planilha td.num { text-align: right; }
+    table.planilha th.center, table.planilha td.center { text-align: center; }
+
+    table.planilha td {
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--borda);
+      vertical-align: middle;
+    }
+
+    table.planilha tbody tr:hover {
+      background: var(--primaria-suave);
+    }
+
+    table.planilha tfoot tr.linha-total td {
+      background: #475569;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-top: 2px solid #334155;
+      border-bottom: none;
+      white-space: nowrap;
+    }
+
+    body.dark table.planilha tfoot tr.linha-total td {
+      background: #1e293b;
+      color: #f8fafc;
+    }
+
+    .calc-cell {
+      display: inline-block;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--pill-bg);
+      color: var(--pill-texto);
+      min-width: 112px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .btn-del {
+      background: transparent;
+      border: 1px solid var(--borda);
+      color: var(--subtexto);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-del:hover {
+      color: #dc2626;
+      border-color: #fca5a5;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    /* Prefixo R$ e Sufixo % */
+    .campo-prefixo {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-borda);
+      border-radius: 8px;
+      padding: 0 9px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .campo-prefixo:focus-within {
+      border-color: var(--primaria);
+      box-shadow: 0 0 0 3px var(--primaria-suave);
+    }
+
+    .campo-prefixo .affix {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--subtexto);
+      user-select: none;
+    }
+
+    .campo-prefixo input {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 7px 0;
+      text-align: right;
+    }
+
+    /* Quadro Resumo Abaixo da Tabela */
+    .resumo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .resumo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .resumo-grid { grid-template-columns: 1fr; }
+    }
+
+    .resumo-box {
+      background: var(--fundo);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .resumo-box .rotulo {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--subtexto);
+    }
+
+    .resumo-box strong {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--texto);
+      text-align: right;
+    }
+
+    .resumo-box > input[type="number"] {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .resumo-box.destaque-receber {
+      background: var(--primaria-suave);
+      border-color: var(--primaria-borda);
+    }
+
+    .resumo-box.destaque-receber .rotulo,
+    .resumo-box.destaque-receber strong {
+      color: var(--primaria);
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; padding: 0; }
+      .controles-topo, .card-filtros, .col-acao, .btn-del { display: none !important; }
+      .card, .kpi-card, .resumo-box, header { box-shadow: none; border: 1px solid #cbd5e1; }
+      .table-scroll { border: none; }
+    }
+  </style>
+</head>
+<body data-accent="rosa">
+  <div class="container">
+    <header>
+      <div class="brand-row">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="12" r="5" />
+            <circle cx="15" cy="12" r="5" />
+          </svg>
+        </div>
+        <div>
+          <span class="badge-ano">Controle Financeiro</span>
+          <h1>DRA. KARINE ALVES</h1>
+          <p>CLÍNICA REDUTASE</p>
+        </div>
+      </div>
+
+      <div class="controles-topo">
+        <div class="paleta-dots" title="Escolha a cor do tema">
+          <span>Cor:</span>
+          <button type="button" class="dot active" style="background:#e11d48;" data-cor="rosa" aria-label="Rosa Clínica"></button>
+          <button type="button" class="dot" style="background:#0d9488;" data-cor="teal" aria-label="Verde-azulado"></button>
+          <button type="button" class="dot" style="background:#2563eb;" data-cor="azul" aria-label="Azul"></button>
+          <button type="button" class="dot" style="background:#059669;" data-cor="esmeralda" aria-label="Esmeralda"></button>
+          <button type="button" class="dot" style="background:#4f46e5;" data-cor="indigo" aria-label="Índigo"></button>
+        </div>
+
+        <div class="acoes">
+          <button type="button" class="btn btn-ghost" id="btnTema">Modo Escuro</button>
+          <button type="button" class="btn btn-ghost" id="btnExportar">Exportar CSV</button>
+          <button type="button" class="btn btn-ghost" id="btnLimpar">Limpar / Novo</button>
+          <button type="button" class="btn btn-primario" onclick="window.print()">Imprimir / PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPIs DO TOPO -->
+    <div class="kpi-grid">
+      <div class="kpi-card destaque">
+        <span>Total a Receber (R$)</span>
+        <strong id="kpiReceber">R$ 7.520,00</strong>
+      </div>
+      <div class="kpi-card">
+        <span>Total Atendimento Particular (R$)</span>
+        <strong id="kpiParticular">R$ 9.360,00</strong>
+      </div>
+      <div class="kpi-card">
+        <span>Total Repasse (R$)</span>
+        <strong id="kpiRepasse">R$ 2.340,00</strong>
+      </div>
+      <div class="kpi-card">
+        <span>Valor Karine 50% (R$)</span>
+        <strong id="kpiKarine">R$ 1.000,00</strong>
+      </div>
+    </div>
+
+    <!-- FILTROS -->
+    <section class="card card-filtros" aria-label="Filtros de pesquisa">
+      <h2>Filtros de Consulta</h2>
+      <div class="filtros-grid">
+        <div class="field">
+          <label for="filtroBusca">Buscar por Paciente / Descrição / Data</label>
+          <input type="search" id="filtroBusca" placeholder="Ex.: Genilaine, Corporal, 01/nov..." autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="filtroTipo">Tipo</label>
+          <select id="filtroTipo">
+            <option value="">Todos</option>
+            <option value="Pacote">Pacote</option>
+            <option value="Avulso">Avulso</option>
+            <option value="Particular">Particular</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filtroData">Data exata</label>
+          <input type="text" id="filtroData" placeholder="Ex.: 01/nov" />
+        </div>
+        <div>
+          <button type="button" class="btn btn-ghost" style="height: 35px; width: 100%;" id="btnLimparFiltro">Limpar Filtro</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABELA -->
+    <section class="card">
+      <h2>
+        <span>Lançamentos</span>
+        <span class="tag-consulta" id="badgeLinhas">1 linha</span>
+      </h2>
+
+      <div class="table-scroll">
+        <table class="planilha">
+          <thead>
+            <tr>
+              <th style="width: 56px;">Id</th>
+              <th style="width: 110px;">Data</th>
+              <th class="num" style="width: 95px;">Nº Sessões</th>
+              <th>Paciente</th>
+              <th style="width: 120px;">Tipo</th>
+              <th style="width: 135px;">Descrição</th>
+              <th class="num" style="width: 145px;">Valor Sessão (R$)</th>
+              <th class="num" style="width: 175px;">Valor a Receber (Clínica)</th>
+              <th class="num" style="width: 165px;">Valor Karine (50%)</th>
+              <th class="num" style="width: 145px;">Total Recebido (R$)</th>
+              <th class="num" style="width: 145px;">Valor Final (R$)</th>
+              <th class="center col-acao" style="width: 52px;">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela"></tbody>
+          <tfoot>
+            <tr class="linha-total">
+              <td colspan="2">TOTAL</td>
+              <td></td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td class="num" id="totSessao">R$ 0,00</td>
+              <td class="num" id="totClinica">R$ 0,00</td>
+              <td class="num" id="totKarine">R$ 0,00</td>
+              <td class="num" id="totRecebido">-</td>
+              <td class="num" id="totFinal">R$ 0,00</td>
+              <td class="col-acao"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- QUADRO RESUMO INFERIOR -->
+    <section class="card" aria-label="Resumo Financeiro">
+      <h2>Resumo Financeiro</h2>
+      <div class="resumo-grid">
+        <div class="resumo-box">
+          <label class="rotulo" for="inpDesconto">DESCONTO (R$)</label>
+          <div class="campo-prefixo">
+            <span class="affix">R$</span>
+            <input type="number" step="0.01" min="0" id="inpDesconto" placeholder="0,00" />
+          </div>
+        </div>
+
+        <div class="resumo-box">
+          <label class="rotulo" for="inpAtendPart">Atendimentos particular:</label>
+          <input type="number" step="1" min="0" id="inpAtendPart" placeholder="0" />
+        </div>
+
+        <div class="resumo-box">
+          <label class="rotulo" for="inpCadaSessao">Cada sessão (R$)</label>
+          <div class="campo-prefixo">
+            <span class="affix">R$</span>
+            <input type="number" step="0.01" min="0" id="inpCadaSessao" placeholder="0,00" />
+          </div>
+        </div>
+
+        <div class="resumo-box">
+          <span class="rotulo">Total Atendimento Particular:</span>
+          <strong id="resTotalPart">R$ 0,00</strong>
+        </div>
+
+        <div class="resumo-box">
+          <label class="rotulo" for="inpRepassePct">Repasse Atendimento Particular (%)</label>
+          <div class="campo-prefixo">
+            <input type="number" step="0.01" min="0" max="100" id="inpRepassePct" />
+            <span class="affix">%</span>
+          </div>
+        </div>
+
+        <div class="resumo-box">
+          <span class="rotulo">Total Repasse (R$)</span>
+          <strong id="resTotalRepasse">R$ 0,00</strong>
+        </div>
+
+        <div class="resumo-box destaque-receber" style="grid-column: 1 / -1;">
+          <span class="rotulo">Total a Receber (R$)</span>
+          <strong id="resTotalReceber">R$ 0,00</strong>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'clinica_redutase_karine_v5';
+      const body = document.body;
+      const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+      const temaSalvo = localStorage.getItem('tema-redutase');
+      const corSalva = localStorage.getItem('cor-redutase');
+      const prefEscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      if (temaSalvo === 'dark' || (!temaSalvo && prefEscuro)) body.classList.add('dark');
+      if (corSalva) {
+        body.setAttribute('data-accent', corSalva);
+        document.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', d.dataset.cor === corSalva));
+      }
+
+      const btnTema = document.getElementById('btnTema');
+      function syncTemaLabel() {
+        btnTema.textContent = body.classList.contains('dark') ? 'Modo Claro' : 'Modo Escuro';
+      }
+      syncTemaLabel();
+
+      btnTema.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        localStorage.setItem('tema-redutase', body.classList.contains('dark') ? 'dark' : 'light');
+        syncTemaLabel();
+      });
+
+      document.querySelectorAll('.dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          const cor = dot.dataset.cor;
+          body.setAttribute('data-accent', cor);
+          localStorage.setItem('cor-redutase', cor);
+          document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+          dot.classList.add('active');
+        });
+      });
+
+      function linhaVazia() {
+        return {
+          id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+          data: '',
+          sessoes: '',
+          paciente: '',
+          tipo: 'Pacote',
+          descricao: '',
+          valorSessao: '',
+          totalRecebido: ''
+        };
+      }
+
+      function linhaTemConteudo(r) {
+        return Boolean(
+          (r.data && r.data.trim() !== '') ||
+          (r.sessoes !== '' && r.sessoes !== null && Number(r.sessoes) !== 0) ||
+          (r.paciente && r.paciente.trim() !== '') ||
+          (r.descricao && r.descricao.trim() !== '') ||
+          (r.valorSessao !== '' && r.valorSessao !== null && Number(r.valorSessao) !== 0) ||
+          (r.totalRecebido !== '' && r.totalRecebido !== null && Number(r.totalRecebido) !== 0)
+        );
+      }
+
+      const padrao = {
+        linhas: [
+          {
+            id: '1',
+            data: '01/nov',
+            sessoes: 4,
+            paciente: 'Genilaine Uruguay',
+            tipo: 'Pacote',
+            descricao: 'Corporal',
+            valorSessao: 500,
+            totalRecebido: ''
+          },
+          linhaVazia()
+        ],
+        resumo: {
+          desconto: 500,
+          atendPart: 52,
+          cadaSessao: 180,
+          repassePct: 25
+        }
+      };
+
+      function carregarEstado() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.linhas)) {
+              return {
+                linhas: parsed.linhas.length ? parsed.linhas : [linhaVazia()],
+                resumo: Object.assign({ desconto: '', atendPart: '', cadaSessao: '', repassePct: 25 }, parsed.resumo || {})
+              };
+            }
+          }
+        } catch (e) { /* ignora erro de leitura */ }
+        return padrao;
+      }
+
+      let estado = carregarEstado();
+
+      const inpDesconto = document.getElementById('inpDesconto');
+      const inpAtendPart = document.getElementById('inpAtendPart');
+      const inpCadaSessao = document.getElementById('inpCadaSessao');
+      const inpRepassePct = document.getElementById('inpRepassePct');
+
+      function preencherCamposResumo() {
+        inpDesconto.value = estado.resumo.desconto ?? '';
+        inpAtendPart.value = estado.resumo.atendPart ?? '';
+        inpCadaSessao.value = estado.resumo.cadaSessao ?? '';
+        inpRepassePct.value = estado.resumo.repassePct ?? 25;
+      }
+      preencherCamposResumo();
+
+      function garantirLinhaFinalVazia() {
+        const ultima = estado.linhas[estado.linhas.length - 1];
+        if (!ultima || linhaTemConteudo(ultima)) {
+          estado.linhas.push(linhaVazia());
+        }
+      }
+
+      function salvar() {
+        garantirLinhaFinalVazia();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+        } catch (e) { /* ignora erro de gravação */ }
+      }
+
+      function num(v) {
+        const n = parseFloat(v);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function calcLinha(r) {
+        const sessoes = num(r.sessoes);
+        const valorSessao = num(r.valorSessao);
+        const recebido = num(r.totalRecebido);
+        const valorClinica = sessoes * valorSessao;
+        const valorKarine = valorClinica * 0.5;
+        const valorFinal = valorClinica - valorKarine - recebido;
+        return { sessoes, valorSessao, recebido, valorClinica, valorKarine, valorFinal };
+      }
+
+      function atualizarTotais() {
+        let somaSessao = 0;
+        let somaClinica = 0;
+        let somaKarine = 0;
+        let somaRecebido = 0;
+        let temRecebido = false;
+        let somaFinal = 0;
+
+        estado.linhas.forEach(r => {
+          if (!linhaTemConteudo(r)) return;
+          const c = calcLinha(r);
+          somaSessao += c.valorSessao;
+          somaClinica += c.valorClinica;
+          somaKarine += c.valorKarine;
+          if (r.totalRecebido !== '' && r.totalRecebido !== null) {
+            somaRecebido += c.recebido;
+            temRecebido = true;
+          }
+          somaFinal += c.valorFinal;
+        });
+
+        document.getElementById('totSessao').textContent = brl.format(somaSessao);
+        document.getElementById('totClinica').textContent = brl.format(somaClinica);
+        document.getElementById('totKarine').textContent = brl.format(somaKarine);
+        document.getElementById('totRecebido').textContent = temRecebido ? brl.format(somaRecebido) : '-';
+        document.getElementById('totFinal').textContent = brl.format(somaFinal);
+        document.getElementById('badgeLinhas').textContent = `${estado.linhas.length} ${estado.linhas.length === 1 ? 'linha' : 'linhas'}`;
+
+        const desconto = num(estado.resumo.desconto);
+        const atendPart = num(estado.resumo.atendPart);
+        const cadaSessao = num(estado.resumo.cadaSessao);
+        const repassePct = num(estado.resumo.repassePct) / 100;
+
+        const totalAtendPart = atendPart * cadaSessao;
+        const totalRepasse = totalAtendPart * repassePct;
+        const totalAReceber = (totalAtendPart - totalRepasse + somaKarine) - desconto;
+
+        document.getElementById('resTotalPart').textContent = brl.format(totalAtendPart);
+        document.getElementById('resTotalRepasse').textContent = brl.format(totalRepasse);
+        document.getElementById('resTotalReceber').textContent = brl.format(totalAReceber);
+
+        document.getElementById('kpiReceber').textContent = brl.format(totalAReceber);
+        document.getElementById('kpiParticular').textContent = brl.format(totalAtendPart);
+        document.getElementById('kpiRepasse').textContent = brl.format(totalRepasse);
+        document.getElementById('kpiKarine').textContent = brl.format(somaKarine);
+      }
+
+      const corpo = document.getElementById('corpoTabela');
+      const fBusca = document.getElementById('filtroBusca');
+      const fTipo = document.getElementById('filtroTipo');
+      const fData = document.getElementById('filtroData');
+
+      function escAttr(s) {
+        return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      }
+
+      function render() {
+        garantirLinhaFinalVazia();
+        const termo = fBusca.value.trim().toLowerCase();
+        const tipoSel = fTipo.value;
+        const dataSel = fData.value.trim().toLowerCase();
+        const temFiltro = Boolean(termo || tipoSel || dataSel);
+
+        corpo.innerHTML = '';
+
+        estado.linhas.forEach((r, idx) => {
+          const isLast = idx === estado.linhas.length - 1;
+          const matchBusca = !termo ||
+            (r.paciente || '').toLowerCase().includes(termo) ||
+            (r.descricao || '').toLowerCase().includes(termo) ||
+            (r.data || '').toLowerCase().includes(termo);
+          const matchTipo = !tipoSel || r.tipo === tipoSel;
+          const matchData = !dataSel || (r.data || '').toLowerCase().includes(dataSel);
+
+          if (temFiltro && !isLast && !(matchBusca && matchTipo && matchData)) {
+            return;
+          }
+
+          const c = calcLinha(r);
+          const tr = document.createElement('tr');
+          tr.dataset.id = r.id;
+
+          tr.innerHTML = `
+            <td class="center num" style="font-weight:700; color:var(--subtexto);">${idx + 1}</td>
+            <td><input type="text" data-campo="data" value="${escAttr(r.data)}" placeholder="01/nov" aria-label="Data" /></td>
+            <td><input type="number" step="1" min="0" data-campo="sessoes" value="${escAttr(r.sessoes)}" placeholder="0" style="text-align:right;" aria-label="Nº Sessões" /></td>
+            <td><input type="text" data-campo="paciente" value="${escAttr(r.paciente)}" placeholder="Nome do paciente" aria-label="Paciente" /></td>
+            <td>
+              <select data-campo="tipo" aria-label="Tipo">
+                <option value="Pacote" ${r.tipo === 'Pacote' ? 'selected' : ''}>Pacote</option>
+                <option value="Avulso" ${r.tipo === 'Avulso' ? 'selected' : ''}>Avulso</option>
+                <option value="Particular" ${r.tipo === 'Particular' ? 'selected' : ''}>Particular</option>
+              </select>
+            </td>
+            <td><input type="text" data-campo="descricao" value="${escAttr(r.descricao)}" placeholder="Corporal, Facial..." aria-label="Descrição" /></td>
+            <td>
+              <div class="campo-prefixo">
+                <span class="affix">R$</span>
+                <input type="number" step="0.01" min="0" data-campo="valorSessao" value="${escAttr(r.valorSessao)}" placeholder="0,00" aria-label="Valor Sessão" />
+              </div>
+            </td>
+            <td class="num"><span class="calc-cell" data-out="clinica">${brl.format(c.valorClinica)}</span></td>
+            <td class="num"><span class="calc-cell" data-out="karine">${brl.format(c.valorKarine)}</span></td>
+            <td>
+              <div class="campo-prefixo">
+                <span class="affix">R$</span>
+                <input type="number" step="0.01" min="0" data-campo="totalRecebido" value="${escAttr(r.totalRecebido)}" placeholder="0,00" aria-label="Total Recebido" />
+              </div>
+            </td>
+            <td class="num"><span class="calc-cell" data-out="final">${brl.format(c.valorFinal)}</span></td>
+            <td class="center col-acao">
+              ${estado.linhas.length > 1 && !isLast ? `<button type="button" class="btn-del" data-del="${escAttr(r.id)}" title="Excluir linha">✕</button>` : ''}
+            </td>
+          `;
+
+          corpo.appendChild(tr);
+        });
+
+        atualizarTotais();
+      }
+
+      corpo.addEventListener('input', (ev) => {
+        const el = ev.target.closest('[data-campo]');
+        if (!el) return;
+        const tr = el.closest('tr');
+        const row = estado.linhas.find(item => item.id === tr.dataset.id);
+        if (!row) return;
+
+        row[el.dataset.campo] = el.value;
+        const c = calcLinha(row);
+
+        const elClinica = tr.querySelector('[data-out="clinica"]');
+        const elKarine = tr.querySelector('[data-out="karine"]');
+        const elFinal = tr.querySelector('[data-out="final"]');
+        if (elClinica) elClinica.textContent = brl.format(c.valorClinica);
+        if (elKarine) elKarine.textContent = brl.format(c.valorKarine);
+        if (elFinal) elFinal.textContent = brl.format(c.valorFinal);
+
+        atualizarTotais();
+
+        const isUltima = row.id === estado.linhas[estado.linhas.length - 1].id;
+        if (isUltima && linhaTemConteudo(row)) {
+          salvar();
+          render();
+        } else {
+          salvar();
+        }
+      });
+
+      corpo.addEventListener('change', (ev) => {
+        const el = ev.target.closest('select[data-campo]');
+        if (!el) return;
+        const tr = el.closest('tr');
+        const row = estado.linhas.find(item => item.id === tr.dataset.id);
+        if (!row) return;
+        row[el.dataset.campo] = el.value;
+        salvar();
+        atualizarTotais();
+      });
+
+      corpo.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('[data-del]');
+        if (!btn) return;
+        estado.linhas = estado.linhas.filter(item => item.id !== btn.dataset.del);
+        salvar();
+        render();
+      });
+
+      [
+        [inpDesconto, 'desconto'],
+        [inpAtendPart, 'atendPart'],
+        [inpCadaSessao, 'cadaSessao'],
+        [inpRepassePct, 'repassePct']
+      ].forEach(([inp, chave]) => {
+        inp.addEventListener('input', () => {
+          estado.resumo[chave] = inp.value;
+          salvar();
+          atualizarTotais();
+        });
+      });
+
+      [fBusca, fTipo, fData].forEach(el => {
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      });
+
+      document.getElementById('btnLimparFiltro').addEventListener('click', () => {
+        fBusca.value = '';
+        fTipo.value = '';
+        fData.value = '';
+        render();
+      });
+
+      document.getElementById('btnLimpar').addEventListener('click', () => {
+        if (confirm('Deseja limpar os dados e iniciar um novo controle?')) {
+          estado = {
+            linhas: [linhaVazia()],
+            resumo: { desconto: '', atendPart: '', cadaSessao: '', repassePct: 25 }
+          };
+          localStorage.removeItem(STORAGE_KEY);
+          preencherCamposResumo();
+          render();
+        }
+      });
+
+      document.getElementById('btnExportar').addEventListener('click', () => {
+        const cabecalho = ['Id', 'Data', 'Nº Sessões', 'Paciente', 'Tipo', 'Descrição', 'Valor Sessão (R$)', 'Valor a Receber Clínica (R$)', 'Valor Karine 50% (R$)', 'Total Recebido (R$)', 'Valor Final (R$)'];
+        const rows = estado.linhas.filter(linhaTemConteudo).map((r, i) => {
+          const c = calcLinha(r);
+          return [
+            i + 1,
+            r.data,
+            c.sessoes,
+            r.paciente,
+            r.tipo,
+            r.descricao,
+            c.valorSessao.toFixed(2).replace('.', ','),
+            c.valorClinica.toFixed(2).replace('.', ','),
+            c.valorKarine.toFixed(2).replace('.', ','),
+            c.recebido.toFixed(2).replace('.', ','),
+            c.valorFinal.toFixed(2).replace('.', ',')
+          ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';');
+        });
+        const csv = '\uFEFF' + [cabecalho.join(';'), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'clinica-redutase-karine-alves.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
